@@ -128,4 +128,4 @@ With a full JDK 11 or newer installed, run `./gradlew clean build` to build and 
 
 ## License
 
-Licensed under [MIT](LICENSE).
+Licensed under [BSD 2-Clause](LICENSE).

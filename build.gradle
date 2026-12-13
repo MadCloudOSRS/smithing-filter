@@ -18,12 +18,12 @@ dependencies {
     testImplementation 'junit:junit:4.13.2'
     testImplementation 'org.mockito:mockito-core:4.11.0'
 }
-group = 'nl.cloudshift'
+group = 'com.smithingfilter'
 version = '0.2.1-alpha'
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.release.set(11) }
 tasks.register('run', JavaExec) {
     classpath = sourceSets.test.runtimeClasspath + configurations.developmentRuntime
-    mainClass = 'nl.cloudshift.smithing.SmithingFilterLauncher'
+    mainClass = 'com.smithingfilter.SmithingFilterLauncher'
     jvmArgs '-ea'
     if (System.getProperty('os.name').toLowerCase().contains('mac')) {
         jvmArgs '--add-exports=java.desktop/com.apple.eawt=ALL-UNNAMED'

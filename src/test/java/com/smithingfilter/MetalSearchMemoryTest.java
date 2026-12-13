@@ -1,4 +1,4 @@
-package nl.cloudshift.smithing;
+package com.smithingfilter;
 import java.util.HashMap;
 import java.util.Map;
 import net.runelite.client.config.ConfigManager;

@@ -1,4 +1,4 @@
-package nl.cloudshift.smithing;
+package com.smithingfilter;
 
 import com.google.inject.Provides;
 import java.awt.Rectangle;

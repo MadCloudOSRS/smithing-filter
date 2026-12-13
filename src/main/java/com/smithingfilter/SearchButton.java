@@ -1,4 +1,4 @@
-package nl.cloudshift.smithing;
+package com.smithingfilter;
 
 import java.awt.Rectangle;
 import java.util.ArrayList;

@@ -1,4 +1,4 @@
-package nl.cloudshift.smithing;
+package com.smithingfilter;
 import java.util.LinkedHashMap;
 import org.junit.Test;
 import static org.junit.Assert.*;

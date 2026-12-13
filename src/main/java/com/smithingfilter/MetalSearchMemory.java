@@ -1,4 +1,4 @@
-package nl.cloudshift.smithing;
+package com.smithingfilter;
 
 import net.runelite.client.config.ConfigManager;
 

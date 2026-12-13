@@ -1,0 +1,32 @@
+plugins { id 'java' }
+repositories {
+    maven { url = 'https://repo.runelite.net'; content { includeGroupByRegex('net\\.runelite.*') } }
+    mavenCentral()
+}
+def runeLiteVersion = findProperty('runeLiteVersion') ?: 'latest.release'
+configurations { developmentRuntime }
+dependencies {
+    compileOnly "net.runelite:client:${runeLiteVersion}"
+    testImplementation("net.runelite:client:${runeLiteVersion}") {
+        // Tests exercise plugin/widgets without launching a game client.
+        exclude group: 'net.runelite', module: 'injected-client'
+        exclude group: 'net.runelite', module: 'jshell'
+        exclude group: 'net.runelite', module: 'flatlaf-extras'
+        exclude group: 'net.runelite', module: 'jagexauth'
+    }
+    developmentRuntime "net.runelite:client:${runeLiteVersion}"
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.mockito:mockito-core:4.11.0'
+}
+group = 'nl.cloudshift'
+version = '0.2.1-alpha'
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.release.set(11) }
+tasks.register('run', JavaExec) {
+    classpath = sourceSets.test.runtimeClasspath + configurations.developmentRuntime
+    mainClass = 'nl.cloudshift.smithing.SmithingFilterLauncher'
+    jvmArgs '-ea'
+    if (System.getProperty('os.name').toLowerCase().contains('mac')) {
+        jvmArgs '--add-exports=java.desktop/com.apple.eawt=ALL-UNNAMED'
+    }
+    args '--developer-mode'
+}

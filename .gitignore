@@ -1,0 +1,21 @@
+.gradle/
+build/
+*.iml
+.idea/
+
+# Local development packages and machine files
+.DS_Store
+dist/
+*.app/
+*.log
+credentials.properties
+
+# Keep repository documentation focused on users
+/*.md
+!/README.md
+!/CHANGELOG.md
+/*.command
+/VERIFICATION.txt
+/TEST_RESULTS.txt
+/SHA256SUMS.txt
+/mac/
